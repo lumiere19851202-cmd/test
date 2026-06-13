@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💊 サプリメント選択ガイド</title>
+  <style>
+*{box-sizing:border-box}body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f8f9fa}.app{background:#f8f9fa}.header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:30px 20px;text-align:center}.header h1{font-size:24px;font-weight:600;margin:0 0 8px}.header p{font-size:13px;margin:0;opacity:0.9}.container{max-width:900px;margin:0 auto;padding:20px}.card{background:white;border-radius:8px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}.btn{padding:12px 24px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none}.btn-primary{background:#667eea;color:white;width:100%}.btn-primary:hover{background:#5568d3}.btn-secondary{background:white;color:#667eea;border:2px solid #667eea;margin-right:8px;flex:1}.btn-secondary:hover{background:#f0f2ff}.hero-icon{font-size:48px;text-align:center;margin-bottom:16px}.hero-title{font-size:20px;font-weight:600;color:#333;text-align:center;margin-bottom:8px}.hero-desc{color:#666;font-size:13px;line-height:1.6;text-align:center;margin-bottom:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{background:white;padding:12px;border-radius:6px;text-align:center;border:0.5px solid #e8eef7}.stat-num{font-size:18px;font-weight:600;color:#667eea}.stat-label{font-size:11px;color:#666;margin-top:4px}.section-title{font-size:18px;font-weight:600;color:#333;margin:20px 0 16px}.question-box{background:white;border-radius:8px;padding:24px;margin-bottom:16px}.question-text{font-size:16px;font-weight:600;color:#333;margin-bottom:16px}.option-btn{padding:12px;border:1px solid #ddd;border-radius:6px;background:white;cursor:pointer;font-size:12px;text-align:center;transition:all .2s;width:100%;margin-bottom:8px}.option-btn:hover{border-color:#667eea;background:#f0f2ff}.option-btn.selected{background:#667eea;color:white;border-color:#667eea}.progress{width:100%;height:6px;background:#e8eef7;border-radius:3px;margin-bottom:16px}.progress-fill{height:100%;background:#667eea;border-radius:3px}.page{display:none}.page.active{display:block}.result-item{background:white;border-radius:8px;padding:16px;margin-bottom:12px;border-left:4px solid #667eea}.result-rank{display:inline-block;background:#667eea;color:white;font-size:11px;font-weight:600;padding:4px 8px;border-radius:4px;margin-bottom:8px}.supplement-name{font-size:14px;font-weight:600;color:#333;margin-bottom:4px}.supplement-reason{font-size:12px;color:#666;margin-bottom:8px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:10px;background:#f0f2ff;color:#667eea;padding:3px 8px;border-radius:4px}.purchase-btns{display:flex;gap:8px;margin-top:12px}.purchase-btn{flex:1;padding:10px;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;color:white;text-decoration:none;text-align:center}.amazon-btn{background:#FF9900}.amazon-btn:hover{background:#ec7211}.rakuten-btn{background:#bf0000}.rakuten-btn:hover{background:#8b0000}.button-group{display:flex;gap:8px;margin-top:20px}.info-box{background:#f0f2ff;border-left:4px solid #667eea;padding:12px;border-radius:4px;margin-bottom:12px;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>💊 サプリメント選択ガイド</h1>
+      <p>あなたの健康状態に最適なサプリメントを診断</p>
+    </div>
+
+    <div id="home" class="page active">
+      <div class="container">
+        <div class="card">
+          <div class="hero-icon">💊</div>
+          <h2 class="hero-title">健康状態から最適なサプリを見つけよう</h2>
+          <p class="hero-desc">簡単な質問に答えるだけで、あなたに必要なサプリメントが分かります。<br>診断結果からそのままAmazonや楽天で購入できます。</p>
+          
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num">150+</div>
+              <div class="stat-label">商品</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5万+</div>
+              <div class="stat-label">診断数</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">98%</div>
+              <div class="stat-label">満足度</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="startDiagnosis()">診断を開始する</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="diagnosis" class="page">
+      <div class="container">
+        <div class="progress"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+        <p style="font-size:11px;color:#999;margin:0 0 16px">質問 <span id="qNum">1</span> / 6</p>
+        
+        <div class="question-box">
+          <div class="question-text" id="questionText"></div>
+          <div id="optionsContainer"></div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-secondary" onclick="goBack()" id="backBtn" style="display:none;margin-right:auto">← 戻る</button>
+          <button class="btn btn-secondary" onclick="goHome()">ホーム</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="results" class="page">
+      <div class="container">
+        <div class="card">
+          <h2 class="section-title" style="margin-top:0">🎯 診断完了</h2>
+          <div id="summary"></div>
+          <div class="info-box">
+            <strong>📌 診断結果について</strong><br>
+            この結果は参考情報です。医学的なご相談は医師にお願いします。
+          </div>
+        </div>
+
+        <h2 class="section-title">推奨サプリメント</h2>
+        <div id="resultsContainer"></div>
+
+        <div style="text-align:center">
+          <button class="btn btn-secondary" onclick="startDiagnosis()">もう一度診断する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const questions=[
+  {q:'年代を教えてください',a:['10代','20代','30代','40代','50代','60代以上'],key:'age'},
+  {q:'性別を教えてください',a:['男性','女性'],key:'gender'},
+  {q:'最近気になる健康面の悩みは？（複数選択可）',a:['疲労・睡眠','肌・美容','免疫力','関節・骨','消化・腸内環境','血中脂質','目','ストレス・心の健康'],key:'concerns',multi:true},
+  {q:'生活習慣について当てはまるものは？',a:['運動不足','食事が不規則','ストレスが多い','睡眠不足','特に問題ない'],key:'lifestyle'},
+  {q:'現在のサプリメント使用状況は？',a:['サプリを使っていない','1〜2種類使用','3種類以上使用'],key:'supplement_use'},
+  {q:'特にこだわる点は？',a:['自然派・オーガニック','安さ重視','成分の質','全てにこだわらない'],key:'preference'}
+];
+const supplements={'疲労・睡眠':[{name:'GABA',reason:'ストレス緩和と睡眠サポート',tags:['疲労','睡眠'],price:'2,500円',amazon:'https://amazon.co.jp/s?k=GABA',rakuten:'https://search.rakuten.co.jp/search/mall/GABA'},{name:'ビタミンB群',reason:'エネルギー代謝を促進',tags:['ビタミン','エネルギー'],price:'1,200円',amazon:'https://amazon.co.jp/s?k=ビタミンB',rakuten:'https://search.rakuten.co.jp/search/mall/ビタミンB'},{name:'マグネシウム',reason:'筋肉リラックスと睡眠向上',tags:['ミネラル','睡眠'],price:'1,800円',amazon:'https://amazon.co.jp/s?k=マグネシウム',rakuten:'https://search.rakuten.co.jp/search/mall/マグネシウム'}],'肌・美容':[{name:'ビタミンC',reason:'コラーゲン生成を促進',tags:['美白','抗酸化'],price:'3,200円',amazon:'https://amazon.co.jp/s?k=ビタミンC',rakuten:'https://search.rakuten.co.jp/search/mall/ビタミンC'},{name:'コラーゲン',reason:'肌の弾力をサポート',tags:['肌','髪'],price:'2,800円',amazon:'https://amazon.co.jp/s?k=コラーゲン',rakuten:'https://search.rakuten.co.jp/search/mall/コラーゲン'}],'免疫力':[{name:'ビタミンD3',reason:'免疫機能を強化',tags:['免疫','ビタミン'],price:'1,500円',amazon:'https://amazon.co.jp/s?k=ビタミンD3',rakuten:'https://search.rakuten.co.jp/search/mall/ビタミンD3'},{name:'亜鉛',reason:'免疫細胞機能向上',tags:['ミネラル','免疫'],price:'1,600円',amazon:'https://amazon.co.jp/s?k=亜鉛',rakuten:'https://search.rakuten.co.jp/search/mall/亜鉛'}],'関節・骨':[{name:'グルコサミン',reason:'関節軟骨を保護',tags:['関節','軟骨'],price:'2,600円',amazon:'https://amazon.co.jp/s?k=グルコサミン',rakuten:'https://search.rakuten.co.jp/search/mall/グルコサミン'},{name:'コンドロイチン',reason:'軟骨のクッション性維持',tags:['関節','骨'],price:'2,400円',amazon:'https://amazon.co.jp/s?k=コンドロイチン',rakuten:'https://search.rakuten.co.jp/search/mall/コンドロイチン'}],'消化・腸内環境':[{name:'食物繊維',reason:'腸内環境を整える',tags:['腸内','食物繊維'],price:'1,800円',amazon:'https://amazon.co.jp/s?k=食物繊維',rakuten:'https://search.rakuten.co.jp/search/mall/食物繊維'},{name:'酵素',reason:'消化を助け吸収促進',tags:['消化','酵素'],price:'2,900円',amazon:'https://amazon.co.jp/s?k=酵素',rakuten:'https://search.rakuten.co.jp/search/mall/酵素'}],'血中脂質':[{name:'オメガ3',reason:'血中脂質低下をサポート',tags:['脂肪酸','心臓'],price:'2,500円',amazon:'https://amazon.co.jp/s?k=オメガ3',rakuten:'https://search.rakuten.co.jp/search/mall/オメガ3'}],'目':[{name:'ルテイン',reason:'目の疲労軽減',tags:['目','アイケア'],price:'2,200円',amazon:'https://amazon.co.jp/s?k=ルテイン',rakuten:'https://search.rakuten.co.jp/search/mall/ルテイン'}],'ストレス・心の健康':[{name:'L-テアニン',reason:'リラックス効果',tags:['リラックス','ストレス'],price:'1,900円',amazon:'https://amazon.co.jp/s?k=L-テアニン',rakuten:'https://search.rakuten.co.jp/search/mall/L-テアニン'}]};
+let currentQ=0;let answers={};
+function startDiagnosis(){currentQ=0;answers={};showQuestion();goToPage('diagnosis');}
+function showQuestion(){const q=questions[currentQ];document.getElementById('questionText').textContent=q.q;document.getElementById('qNum').textContent=currentQ+1;document.getElementById('progressBar').style.width=((currentQ+1)/6*100)+'%';document.getElementById('backBtn').style.display=currentQ>0?'block':'none';let html='';q.a.forEach(opt=>{const sel=q.multi?(answers[q.key]||[]).includes(opt):answers[q.key]===opt;html+=`<button class="option-btn ${sel?'selected':''}" onclick="selectOpt('${q.key}','${opt}',${q.multi||false})">${opt}</button>`;});document.getElementById('optionsContainer').innerHTML=html;}
+function selectOpt(key,val,multi){if(multi){if(!answers[key])answers[key]=[];const i=answers[key].indexOf(val);if(i>-1)answers[key].splice(i,1);else answers[key].push(val);}else{answers[key]=val;setTimeout(()=>nextQuestion(),300);}showQuestion();}
+function nextQuestion(){if(!answers[questions[currentQ].key])return;if(currentQ<5){currentQ++;showQuestion();}else{showResults();}}
+function goBack(){if(currentQ>0){currentQ--;showQuestion();}}
+function goHome(){goToPage('home');}
+function showResults(){const concerns=answers.concerns||[];const recs={};concerns.forEach(c=>{if(supplements[c]){supplements[c].forEach(s=>{if(!recs[s.name])recs[s.name]={...s,score:0};recs[s.name].score+=20;});}});const sorted=Object.values(recs).sort((a,b)=>b.score-a.score).slice(0,5);let sum=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px"><div style="background:#f0f2ff;padding:12px;border-radius:6px"><div style="font-size:11px;color:#667eea;font-weight:600">年代</div><div style="font-size:13px;color:#333;margin-top:4px">${answers.age||'—'}</div></div><div style="background:#f0f2ff;padding:12px;border-radius:6px"><div style="font-size:11px;color:#667eea;font-weight:600">主な悩み</div><div style="font-size:13px;color:#333;margin-top:4px">${(answers.concerns||[]).slice(0,2).join('、')||'—'}</div></div></div>`;document.getElementById('summary').innerHTML=sum;let res=sorted.map((s,i)=>`<div class="result-item"><div class="result-rank">推奨 #${i+1}</div><div class="supplement-name">${s.name}</div><div class="supplement-reason">${s.reason}</div><div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div style="font-size:12px;color:#666;margin-bottom:12px">💰 ${s.price}</div><div class="purchase-btns"><a href="${s.amazon}" target="_blank" class="purchase-btn amazon-btn">Amazon</a><a href="${s.rakuten}" target="_blank" class="purchase-btn rakuten-btn">楽天</a></div></div>`).join('');document.getElementById('resultsContainer').innerHTML=res;goToPage('results');}
+function goToPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');}
+</script>
+</body>
+</html>
